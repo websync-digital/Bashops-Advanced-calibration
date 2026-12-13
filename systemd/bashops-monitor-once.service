@@ -1,0 +1,15 @@
+[Unit]
+Description=BashOps one-shot monitoring snapshot
+
+[Service]
+Type=oneshot
+User=bashops
+Group=bashops
+WorkingDirectory=/opt/bashops
+EnvironmentFile=-/etc/bashops/monitor.conf
+ExecStart=/opt/bashops/bin/monitor.sh --once
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/bashops /var/lib/bashops/reports

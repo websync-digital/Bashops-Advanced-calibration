@@ -1,0 +1,2 @@
+# Run one monitoring sample every five minutes.
+*/5 * * * * bashops /opt/bashops/bin/monitor.sh --once

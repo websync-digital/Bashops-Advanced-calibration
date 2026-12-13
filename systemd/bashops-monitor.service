@@ -1,0 +1,26 @@
+[Unit]
+Description=BashOps Host Monitoring Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/bashops
+EnvironmentFile=-/etc/bashops/monitor.conf
+ExecStart=/opt/bashops/bin/monitor.sh --watch
+Restart=on-failure
+RestartSec=10
+User=bashops
+Group=bashops
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/bashops /var/lib/bashops/reports
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+LockPersonality=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
