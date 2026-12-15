@@ -1,0 +1,20 @@
+LOG SUMMARY REPORT
+==================
+Source folder: ./sample_logs
+Generated:     Tue Dec 15 13:01:37 UTC 2026
+
+FILES PROCESSED
+---------------
+File: application.log
+  Lines: 45 | ERROR: 6 | WARNING: 6 | INFO: 33
+
+File: workers.log
+  Lines: 48 | ERROR: 5 | WARNING: 5 | INFO: 38
+
+OVERALL TOTALS
+--------------
+Files processed: 2
+Total lines:     93
+ERROR entries:   11
+WARNING entries: 11
+INFO entries:    71

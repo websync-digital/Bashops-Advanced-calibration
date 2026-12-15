@@ -1,0 +1,48 @@
+2026-12-15 08:00:05 INFO  [worker-01] Background worker starting version=2.4.1
+2026-12-15 08:00:07 INFO  [worker-01] Configuration loaded queue=notifications
+2026-12-15 08:00:10 INFO  [queue] Connected to job broker
+2026-12-15 08:00:12 INFO  [worker-01] Worker ready concurrency=4
+2026-12-15 08:01:15 INFO  [worker-01] Job received job_id=JOB-201 type=email
+2026-12-15 08:01:20 INFO  [worker-01] Email notification sent job_id=JOB-201 duration_ms=320
+2026-12-15 08:01:21 INFO  [worker-01] Job completed job_id=JOB-201 status=success
+2026-12-15 08:02:00 INFO  [worker-01] Job received job_id=JOB-202 type=report
+2026-12-15 08:02:45 WARNING [worker-01] Job processing exceeded threshold job_id=JOB-202 duration_ms=45000
+2026-12-15 08:03:10 ERROR [worker-01] Job failed job_id=JOB-202 reason=database_timeout
+2026-12-15 08:03:15 INFO  [queue] Job returned to retry queue job_id=JOB-202 retry=1
+2026-12-15 08:04:00 INFO  [worker-02] Job received job_id=JOB-203 type=cleanup
+2026-12-15 08:04:12 INFO  [worker-02] Temporary files removed job_id=JOB-203 files=18
+2026-12-15 08:04:13 INFO  [worker-02] Job completed job_id=JOB-203 status=success
+2026-12-15 08:05:00 WARNING [queue] Pending job count above threshold pending=150 threshold=100
+2026-12-15 08:05:30 INFO  [worker-01] Job received job_id=JOB-204 type=report
+2026-12-15 08:06:00 ERROR [worker-01] Job failed job_id=JOB-204 reason=missing_input_file
+2026-12-15 08:06:10 INFO  [queue] Job marked for retry job_id=JOB-204 retry=1
+2026-12-15 08:07:00 INFO  [worker-02] Job received job_id=JOB-205 type=email
+2026-12-15 08:07:05 INFO  [worker-02] Email notification sent job_id=JOB-205 duration_ms=280
+2026-12-15 08:07:06 INFO  [worker-02] Job completed job_id=JOB-205 status=success
+2026-12-15 08:08:00 INFO  [worker-01] Heartbeat successful queue_lag_ms=35
+2026-12-15 08:09:00 WARNING [worker-02] Worker memory usage elevated usage_mb=780 threshold_mb=700
+2026-12-15 08:10:00 INFO  [worker-tests] Background worker tests started
+2026-12-15 08:10:02 INFO  [worker-tests] TEST=test_queue_connection RESULT=PASSED
+2026-12-15 08:10:03 INFO  [worker-tests] TEST=test_email_job RESULT=PASSED
+2026-12-15 08:10:04 ERROR [worker-tests] TEST=test_report_generation RESULT=FAILED reason=Missing_template
+2026-12-15 08:10:05 INFO  [worker-tests] TEST=test_job_retry RESULT=PASSED
+2026-12-15 08:10:06 INFO  [worker-tests] Worker test execution completed total=4 passed=3 failed=1
+2026-12-15 08:11:00 INFO  [worker-01] Retry started job_id=JOB-202 retry=1
+2026-12-15 08:11:08 INFO  [worker-01] Report data loaded job_id=JOB-202 records=1250
+2026-12-15 08:11:20 INFO  [worker-01] Report generated job_id=JOB-202 output=monthly-summary.csv
+2026-12-15 08:11:21 INFO  [worker-01] Job completed job_id=JOB-202 status=success
+2026-12-15 08:12:00 ERROR [worker-02] Queue acknowledgement failed job_id=JOB-206 reason=connection_reset
+2026-12-15 08:12:03 WARNING [worker-02] Reconnecting to queue attempt=1
+2026-12-15 08:12:08 INFO  [worker-02] Queue connection restored
+2026-12-15 08:13:00 INFO  [worker-02] Job received job_id=JOB-207 type=thumbnail
+2026-12-15 08:13:05 INFO  [worker-02] Thumbnail generated job_id=JOB-207 dimensions=640x480
+2026-12-15 08:13:06 INFO  [worker-02] Job completed job_id=JOB-207 status=success
+2026-12-15 08:14:00 WARNING [queue] Retry queue depth increasing pending=24 threshold=20
+2026-12-15 08:15:00 INFO  [worker-01] Heartbeat successful queue_lag_ms=42
+2026-12-15 08:16:00 ERROR [worker-01] Job rejected job_id=JOB-208 reason=unsupported_job_type
+2026-12-15 08:17:00 INFO  [worker-02] Job received job_id=JOB-209 type=cleanup
+2026-12-15 08:17:09 INFO  [worker-02] Job completed job_id=JOB-209 status=success
+2026-12-15 08:18:00 INFO  [worker-01] Graceful shutdown requested
+2026-12-15 08:18:02 INFO  [worker-02] Graceful shutdown requested
+2026-12-15 08:18:05 INFO  [queue] Worker consumers disconnected
+2026-12-15 08:18:07 INFO  [worker-01] Worker stopped

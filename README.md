@@ -1,61 +1,55 @@
-# BashOps: Server Monitoring and Incident Response Toolkit
+# Bash Log Analyzer
 
-A modular Bash operations toolkit for Linux hosts. It collects resource metrics,
-detects threshold breaches, records structured events, generates diagnostics,
-and provides safe maintenance utilities.
+## Project purpose
 
-## Capabilities
 
-- CPU utilization sampling from `/proc/stat`.
-- Memory and filesystem utilization checks.
-- Network interface byte counters and process inspection.
-- Configurable thresholds and alert severity.
-- Timestamped operational logs and machine-readable JSON reports.
-- Diagnostics bundle for incident triage.
-- Safe cleanup with explicit confirmation and path restrictions.
-- Cron example, optional systemd oneshot service and timer.
-- Unit-style tests, ShellCheck and GitHub Actions validation.
+The included logs are fictional sample data created for this exercise. They do not come from a real application, customer, or production system. The test-runner entries are sample log records, not proof that the described tests were actually executed.
+
+## Project contents
+
+```text
+.
+├── analyze_logs.sh
+├── README.md
+└── sample_logs
+    ├── application.log
+    └── workers.log
+```
 
 ## Requirements
 
-- Bash 4+
-- Linux (procfs and standard GNU utilities)
-- `flock`, `df`, `awk`, `sed`, `date`, `find`, `tar`
-- ShellCheck for static analysis (optional but recommended)
+- Bash
+- Standard Linux command-line utilities: `find`, `sort`, `awk`, `basename`, and `date`
 
-GitHub Codespaces is suitable for development and test runs. Some host-level metrics
-and systemd/cron behavior may differ from a persistent Linux VM. Demonstrate actual
-systemd scheduling on a systemd-enabled Linux host.
 
-## Quick start
+## Run the script
+
+From the project directory:
 
 ```bash
-cp config/monitor.conf.example config/monitor.conf
-# Edit NETWORK_INTERFACE to match an interface shown by: ip -brief link
-chmod +x bin/*.sh
-make test
-make lint
-./bin/monitor.sh --once
-./bin/diagnostics.sh
+chmod +x analyze_logs.sh
+./analyze_logs.sh ./sample_logs
 ```
 
-## Project structure
+The script writes `summary_report.txt` in the current working directory. View it with:
 
-```text
-bashops-advanced/
-├── bin/                 # User-facing commands
-├── lib/                 # Reusable metric, logging and validation functions
-├── config/              # Runtime configuration template
-├── tests/               # Automated checks
-├── systemd/             # Optional systemd unit and timer
-├── cron/                # Cron scheduling example
-├── docs/                # Architecture, operations and incident runbook
-├── .github/workflows/   # CI validation
-└── Makefile
+```bash
+cat summary_report.txt
 ```
 
-## Safety
+Run it again after changing the input logs to see how the report changes.
 
-The toolkit is read-only for monitoring. Cleanup only targets the configured report
-and log directories, validates paths, and requires the exact confirmation phrase.
-Review scripts and configuration before running with elevated privileges.
+
+
+## Expected behavior
+
+- Exactly one directory argument is required.
+- The directory must exist.
+- At least one top-level regular file ending in `.log` must be present.
+- Filenames containing spaces are handled safely.
+- The report contains a section for each discovered log file and overall totals.
+- Invalid input produces an error message and a non-zero exit status.
+
+## Scope note
+
+The task is a Bash log-summary script. The sample logs and practice steps provide material for meaningful manual inspection and testing; they do not add requirements such as a test framework, service setup, cron jobs, recursive scanning, or severity classification beyond what the script implements.
